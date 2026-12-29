@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>作ろうテラリウム！</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6b4630">
+  <meta name="description" content="世界の工事道具をえらんで、テラリウムやアクアリウムを作って、和風の部屋にかざるゲームです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="作ろうテラリウム！">
+  <meta property="og:description" content="世界の工事道具をえらんで、テラリウムやアクアリウムを作って、和風の部屋にかざるゲームです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-tsukurou-terrarium/">
+  <meta property="og:image" content="https://glico800.github.io/iori-tsukurou-terrarium/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <!-- 絵は ぜんぶ この canvas に かく。上に ボタンなどを かさねる -->
+  <canvas id="cv" role="img" aria-label="和風の部屋と大工さん"></canvas>
+
+  <!-- さいしょの 画面 -->
+  <section id="title"><h1><span>作ろう</span><span>テラリウム！</span></h1><button id="go" class="big" type="button">はじめる</button></section>
+
+  <!-- 部屋 -->
+  <section id="room" hidden>
+    <button id="night" class="chip" type="button">夜にする</button>
+    <div id="bin" hidden>ここでしまう</div>
+    <footer><button id="toOdai" class="chip" type="button">お題</button><button id="make" class="big" type="button">作る！</button><button id="toZukan" class="chip" type="button">道具ずかん</button></footer>
+  </section>
+
+  <!-- 作っている ところ -->
+  <section id="job" hidden>
+    <header><button id="quit" class="chip" type="button" aria-label="やめる">×</button><div><b id="what"></b><div id="pips"></div></div></header>
+    <p id="ask" aria-live="polite"></p>
+    <div id="tray"></div>
+    <div id="verb" hidden><span id="verbText"></span></div>
+  </section>
+
+  <!-- できた！ -->
+  <section id="done" hidden><h2><small>できた！</small><span id="doneName"></span></h2><button id="put" class="big" type="button">部屋にかざる</button></section>
+
+  <section id="odai" class="sheet" hidden><header><button class="back chip" type="button">戻る</button><h2>なにを作る？</h2></header><div id="odaiBox" class="grid"></div></section>
+  <section id="zukan" class="sheet" hidden><header><button class="back chip" type="button">戻る</button><h2>道具ずかん <span id="zukanN"></span></h2></header><div id="zukanBox" class="grid"></div></section>
+
+  <div id="toast" role="status" hidden></div>
+  <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</main>
+<script src="dougu.js"></script>
+<script src="kazari.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
