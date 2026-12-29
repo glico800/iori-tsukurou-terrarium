@@ -33,17 +33,25 @@
 
   <!-- 部屋 -->
   <section id="room" hidden>
-    <button id="night" class="chip" type="button">夜にする</button>
+    <button id="night" class="chip" type="button">夜にする</button><button id="toZukan" class="chip" type="button">道具ずかん</button>
+    <button id="edit" class="chip" type="button" hidden>これを直す</button>
     <div id="bin" hidden>ここでしまう</div>
-    <footer><button id="toOdai" class="chip" type="button">お題</button><button id="make" class="big" type="button">作る！</button><button id="toZukan" class="chip" type="button">道具ずかん</button></footer>
+    <footer><button id="toOdai" class="chip" type="button">お題</button><button id="make" class="big" type="button">作る！</button><button id="toFree" class="chip" type="button">好きに<br>作る</button></footer>
   </section>
 
   <!-- 作っている ところ -->
   <section id="job" hidden>
     <header><button id="quit" class="chip" type="button" aria-label="やめる">×</button><div><b id="what"></b><div id="pips"></div></div></header>
-    <p id="ask" aria-live="polite"></p>
+    <p id="ask" class="ask" aria-live="polite"></p>
     <div id="tray"></div>
     <div id="verb" hidden><span id="verbText"></span></div>
+  </section>
+
+  <!-- 好きに作る -->
+  <section id="free" hidden>
+    <header><button id="fQuit" class="chip" type="button" aria-label="やめる">×</button><button id="undo" class="chip" type="button">戻す</button><button id="fDone" class="chip" type="button">できた！</button></header>
+    <p id="fAsk" class="ask" aria-live="polite"></p>
+    <footer><div id="tabs"><button class="chip" type="button" data-t="pot">入れもの</button><button class="chip" type="button" data-t="tool">道具</button><button class="chip" type="button" data-t="thing">かざり</button></div><div id="iro"></div><div id="fTray"></div></footer>
   </section>
 
   <!-- できた！ -->
@@ -57,6 +65,7 @@
 </main>
 <script src="dougu.js"></script>
 <script src="kazari.js"></script>
+<script src="jiyuu.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
